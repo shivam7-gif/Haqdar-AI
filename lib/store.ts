@@ -38,6 +38,8 @@ export interface ToastItem {
   id: string;
   message: string;
   type: "info" | "success" | "warning" | "error";
+  actionLabel?: string;
+  actionHref?: string;
 }
 
 export interface RecentScanItem {
@@ -136,7 +138,8 @@ interface HaqDaarStore {
 
   addToast: (
     message: string,
-    type?: "info" | "success" | "warning" | "error"
+    type?: "info" | "success" | "warning" | "error",
+    action?: { label: string; href: string }
   ) => void;
   dismissToast: (id: string) => void;
   resetConversation: () => void;
@@ -412,14 +415,23 @@ export const useHaqDaarStore = create<HaqDaarStore>()(
 
       clearCompare: () => set({ compareIds: [] }),
 
-      addToast: (message, type = "info") => {
+      addToast: (message, type = "info", action) => {
         const id = `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
         set((state) => ({
-          toasts: [...state.toasts.slice(-2), { id, message, type }],
+          toasts: [
+            ...state.toasts.slice(-2),
+            {
+              id,
+              message,
+              type,
+              actionLabel: action?.label,
+              actionHref: action?.href,
+            },
+          ],
         }));
         setTimeout(() => {
           get().dismissToast(id);
-        }, 4000);
+        }, 4500);
       },
 
       dismissToast: (id) =>

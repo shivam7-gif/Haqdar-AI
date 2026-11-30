@@ -1,22 +1,16 @@
 import Link from "next/link";
+import { footerNav, routes } from "@/lib/routes";
 
 export function LandingFooter() {
   return (
     <footer className="relative overflow-hidden border-t border-white/15 bg-[#111015] pt-12 text-[#FFF6E5]">
       <div className="mx-auto flex max-w-[1280px] flex-col items-center justify-between gap-6 px-6 md:px-10 sm:flex-row">
         <div className="flex flex-wrap items-center justify-center gap-5 font-body text-sm font-bold">
-          <Link href="/explore" className="hover:text-[#BEFF00]">
-            Explore
-          </Link>
-          <Link href="/how-it-works" className="hover:text-[#BEFF00]">
-            How it works
-          </Link>
-          <Link href="/about" className="hover:text-[#BEFF00]">
-            About
-          </Link>
-          <Link href="/demo" className="hover:text-[#BEFF00]">
-            Demo
-          </Link>
+          {footerNav.map((item) => (
+            <Link key={item.href} href={item.href} className="hover:text-[#BEFF00]">
+              {item.label}
+            </Link>
+          ))}
         </div>
 
         <p className="text-center text-xs font-semibold text-[#FFF6E5]/80">
@@ -24,7 +18,7 @@ export function LandingFooter() {
         </p>
 
         <Link
-          href="/about"
+          href={routes.about}
           className="rounded-full border border-white/25 bg-white/10 px-3.5 py-1 text-xs font-bold hover:bg-[#BEFF00] hover:text-[#111015]"
         >
           Built with Wispr Flow 🎙️

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Shield, Sparkles } from "lucide-react";
 import benefitsData from "@/data/benefits.json";
 import { MagicBentoTile } from "@/components/reactbits/MagicBento";
+import { routes } from "@/lib/routes";
 import { Benefit } from "@/lib/types";
 
 const allBenefits = benefitsData as Benefit[];
@@ -34,7 +35,7 @@ export function BenefitsBento() {
 
         <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {featured.map((b) => (
-            <Link key={b.id} href={`/benefit/${b.id}`} className="block h-full">
+            <Link key={b.id} href={routes.benefit(b.id)} className="block h-full">
               <MagicBentoTile className="h-full flex flex-col justify-between">
                 <div>
                   <div className="flex items-center justify-between gap-2">

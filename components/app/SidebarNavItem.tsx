@@ -52,6 +52,7 @@ export function SidebarNavItem({
         href={href}
         title={collapsed ? label : undefined}
         aria-label={label}
+        aria-current={active ? "page" : undefined}
         className={baseClass}
       >
         {inner}

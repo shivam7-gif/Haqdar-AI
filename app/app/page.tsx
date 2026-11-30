@@ -1,6 +1,7 @@
 "use client";
 
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import Link from "next/link";
 import { useRouter, useSearchParams } from "next/navigation";
 import {
   ChevronDown,
@@ -39,6 +40,7 @@ import { Magnet } from "@/components/reactbits/Magnet";
 import { Noise } from "@/components/reactbits/Noise";
 import { getBenefitType } from "@/lib/human-labels";
 import { COPY } from "@/lib/i18n";
+import { routes } from "@/lib/routes";
 import { getProfileCacheKey, useHaqDaarStore } from "@/lib/store";
 import { ClaimGuide, EMPTY_PROFILE, MatchedBenefit, Profile } from "@/lib/types";
 import { parseWorkspaceCommand } from "@/lib/voice-parser";
@@ -334,7 +336,7 @@ function WorkspaceContent() {
             return;
           }
           if (cmd.type === "profile") {
-            router.push("/profile");
+            router.push(routes.profile);
             return;
           }
           const target = visibleBenefits.find(
@@ -348,7 +350,12 @@ function WorkspaceContent() {
             return;
           }
           if (cmd.type === "details") {
-            router.push(`/benefit/${target.id}`);
+            try {
+              sessionStorage.setItem("haqdaar:benefitReferrer", "/app");
+            } catch {
+              // ignore
+            }
+            router.push(routes.benefit(target.id));
             return;
           }
           addChatMessage(
@@ -1066,6 +1073,12 @@ function WorkspaceContent() {
                 /* Calm Empty State */
                 <div className="flex flex-col justify-center py-6 space-y-8">
                   <div>
+                    <Link
+                      href={routes.home}
+                      className="mb-3 inline-flex items-center gap-1 rounded-full border-[1.5px] border-[#111015] bg-white px-3 py-1 text-xs font-extrabold text-[#111015] hover:bg-[#BEFF00]"
+                    >
+                      ← Home
+                    </Link>
                     <h2 className="font-display text-4xl sm:text-6xl uppercase leading-[0.95] tracking-tight text-[#111015]">
                       {t.emptyHeading}
                     </h2>

@@ -13,13 +13,13 @@ const geistSans = localFont({
 
 export const metadata: Metadata = {
   title: {
-    default: "HaqDaar — Aapka haq, aapki awaaz se.",
+    default: "HaqDaar: Aapka haq, aapki awaaz se",
     template: "%s | HaqDaar",
   },
   description:
     "Voice-first unclaimed government schemes & corporate perks radar for India.",
   openGraph: {
-    title: "HaqDaar — Aapka haq, aapki awaaz se.",
+    title: "HaqDaar: Aapka haq, aapki awaaz se",
     description:
       "Bas bolo. Hum dhoondhenge aapka haq. Unclaimed sarkari yojana & private perks radar.",
     type: "website",

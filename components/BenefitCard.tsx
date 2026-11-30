@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { motion, useReducedMotion } from "framer-motion";
 import { ArrowUpRight } from "lucide-react";
 import { Magnet } from "@/components/reactbits/Magnet";
@@ -10,6 +11,7 @@ import {
   humanizeMatchReason,
 } from "@/lib/human-labels";
 import { COPY, AppLang } from "@/lib/i18n";
+import { routes } from "@/lib/routes";
 import { useHaqDaarStore } from "@/lib/store";
 import { MatchedBenefit, Profile } from "@/lib/types";
 
@@ -35,8 +37,20 @@ export function BenefitCard({
   index = 0,
 }: BenefitCardProps) {
   const prefersReduced = useReducedMotion();
+  const pathname = usePathname() || "/";
   const { compareIds, toggleCompareId } = useHaqDaarStore();
   const t = COPY[lang];
+
+  const rememberReferrer = () => {
+    try {
+      sessionStorage.setItem(
+        "haqdaar:benefitReferrer",
+        pathname.startsWith("/app") ? "/app" : "/explore"
+      );
+    } catch {
+      // ignore
+    }
+  };
 
   const isMaybe = benefit.status === "maybe";
   const displayNum = visibleNumber ?? benefit.display_number;
@@ -73,7 +87,8 @@ export function BenefitCard({
             <div className="flex flex-wrap items-center gap-2">
               <h3 className="text-base sm:text-lg font-extrabold text-[#111015] leading-snug">
                 <Link
-                  href={`/benefit/${benefit.id}`}
+                  href={routes.benefit(benefit.id)}
+                  onClick={rememberReferrer}
                   className="hover:underline"
                 >
                   {benefit.name}
@@ -145,7 +160,8 @@ export function BenefitCard({
             </label>
           )}
           <Link
-            href={`/benefit/${benefit.id}`}
+            href={routes.benefit(benefit.id)}
+            onClick={rememberReferrer}
             className="text-xs font-bold text-[#111015]/75 underline hover:text-[#111015]"
           >
             {t.detailsLink}
@@ -167,7 +183,8 @@ export function BenefitCard({
             </button>
           ) : (
             <Link
-              href={`/benefit/${benefit.id}`}
+              href={routes.benefit(benefit.id)}
+              onClick={rememberReferrer}
               className="group/btn inline-flex items-center gap-2 rounded-full border-2 border-[#111015] bg-[#BEFF00] px-4 py-1.5 text-xs sm:text-sm font-extrabold text-[#111015] transition hover:-translate-y-0.5"
             >
               {t.claimBtn}

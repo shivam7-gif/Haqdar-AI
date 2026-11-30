@@ -2,6 +2,19 @@ export type AppLang = "hinglish" | "english";
 
 export const COPY = {
   hinglish: {
+    nav: {
+      home: "Home",
+      radar: "Radar",
+      claims: "My Claims",
+      explore: "Explore",
+      profile: "Profile",
+      howItWorks: "Kaise Kaam",
+      about: "About",
+      demo: "Demo",
+      bolKeDekho: "Bol ke dekho",
+      wapasRadarPe: "Wapas Radar pe",
+      homePeJao: "Home pe jao",
+    },
     headerTitle: "VOICE RADAR",
     status: {
       idle: "Ready",
@@ -67,6 +80,19 @@ export const COPY = {
     disclaimer: "Indicative eligibility hai. Official portal pe confirm karein.",
   },
   english: {
+    nav: {
+      home: "Home",
+      radar: "Radar",
+      claims: "My Claims",
+      explore: "Explore",
+      profile: "Profile",
+      howItWorks: "How it works",
+      about: "About",
+      demo: "Demo",
+      bolKeDekho: "Start talking",
+      wapasRadarPe: "Back to Radar",
+      homePeJao: "Go Home",
+    },
     headerTitle: "VOICE RADAR",
     status: {
       idle: "Ready",

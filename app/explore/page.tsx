@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Mic, Search } from "lucide-react";
 import benefitsData from "@/data/benefits.json";
 import { BenefitCard } from "@/components/BenefitCard";
@@ -45,6 +45,13 @@ export default function ExplorePage() {
   const [forMeOnly, setForMeOnly] = useState(false);
   const [sortBy, setSortBy] = useState<"relevance" | "value">("relevance");
   const [listening, setListening] = useState(false);
+
+  useEffect(() => {
+    const tagParam = new URLSearchParams(window.location.search).get("tag");
+    if (tagParam && (TAGS as readonly string[]).includes(tagParam)) {
+      setSelectedTag(tagParam);
+    }
+  }, []);
 
   const matchSummary = useMemo(
     () => (profile ? matchBenefits(profile) : null),

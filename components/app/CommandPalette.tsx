@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Command, Search, X } from "lucide-react";
 import benefitsData from "@/data/benefits.json";
+import { routes } from "@/lib/routes";
 import { Benefit } from "@/lib/types";
 
 const allBenefits = benefitsData as Benefit[];
@@ -37,10 +38,11 @@ export function CommandPalette({
   const results = useMemo(() => {
     const q = query.trim().toLowerCase();
     const pages = [
-      { label: "Go to Radar (/app)", action: () => router.push("/app") },
-      { label: "Go to My Claims (/claims)", action: () => router.push("/claims") },
-      { label: "Go to Explore (/explore)", action: () => router.push("/explore") },
-      { label: "Go to Profile (/profile)", action: () => router.push("/profile") },
+      { label: "Go to Home (/)", action: () => router.push(routes.home) },
+      { label: "Go to Radar (/app)", action: () => router.push(routes.app()) },
+      { label: "Go to My Claims (/claims)", action: () => router.push(routes.claims) },
+      { label: "Go to Explore (/explore)", action: () => router.push(routes.explore()) },
+      { label: "Go to Profile (/profile)", action: () => router.push(routes.profile) },
       { label: "Action: Dobara scan", action: onRescan },
       { label: "Action: Delete my data", action: onDeleteData },
     ].filter((p) => !q || p.label.toLowerCase().includes(q));
@@ -50,7 +52,7 @@ export function CommandPalette({
       .slice(0, 6)
       .map((b) => ({
         label: `${b.name} (₹${b.est_value_inr.toLocaleString("en-IN")})`,
-        action: () => router.push(`/benefit/${b.id}`),
+        action: () => router.push(routes.benefit(b.id)),
       }));
 
     return [...pages, ...matchedBenefits];

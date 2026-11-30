@@ -5,6 +5,7 @@ import { PillButton } from "@/components/landing/PillButton";
 import { Magnet } from "@/components/reactbits/Magnet";
 import { StarBorder } from "@/components/reactbits/StarBorder";
 import { TextPressure } from "@/components/reactbits/TextPressure";
+import { routes } from "@/lib/routes";
 
 const Aurora = dynamic(() => import("@/components/reactbits/Aurora"), {
   ssr: false,
@@ -24,7 +25,7 @@ export function FinalCta() {
           <Magnet>
             <StarBorder>
               <PillButton
-                href="/app?autolisten=1"
+                href={routes.app({ autolisten: true })}
                 variant="lime"
                 ariaLabel="Bolna shuru karo"
               >

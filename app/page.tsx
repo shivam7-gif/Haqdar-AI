@@ -49,13 +49,21 @@ export default function LandingPage() {
         <Hero />
         <MarqueeBand />
         <ProblemSection />
-        <StepsStack />
-        <PersonaCards />
-        <BenefitsBento />
+        <div id="how">
+          <StepsStack />
+        </div>
+        <div id="personas">
+          <PersonaCards />
+        </div>
+        <div id="benefits">
+          <BenefitsBento />
+        </div>
         <LiveCounter />
         <PhotoGallery />
         <TrustBadges />
-        <Faq />
+        <div id="faq">
+          <Faq />
+        </div>
         <FinalCta />
         <LandingFooter />
       </div>

@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { User } from "lucide-react";
+import { routes } from "@/lib/routes";
 
 const GALLERY_ITEMS = [
   { label: "Shopkeeper", img: "/images/landing/hero-shopkeeper.jpg", tag: "business" },
@@ -55,7 +56,7 @@ export function PhotoGallery() {
           {GALLERY_ITEMS.map((item, i) => (
             <Link
               key={item.label}
-              href={`/explore?tag=${item.tag}`}
+              href={routes.explore({ tag: item.tag })}
               className={`group snap-start min-w-[220px] md:min-w-0 overflow-hidden rounded-2xl border-[3px] border-[#111015] bg-white shadow-[5px_5px_0_#111015] transition hover:-translate-y-1 ${
                 i % 2 === 1 ? "md:translate-y-4" : ""
               }`}

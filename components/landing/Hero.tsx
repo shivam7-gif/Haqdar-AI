@@ -13,6 +13,7 @@ import { RotatingText } from "@/components/reactbits/RotatingText";
 import { ShinyText } from "@/components/reactbits/ShinyText";
 import { SplitText } from "@/components/reactbits/SplitText";
 import { StarBorder } from "@/components/reactbits/StarBorder";
+import { routes } from "@/lib/routes";
 
 const ROTATING_AUDIENCES = [
   "Shopkeepers ke liye",
@@ -150,7 +151,7 @@ export function Hero() {
           <Magnet>
             <StarBorder>
               <PillButton
-                href="/app?autolisten=1"
+                href={routes.app({ autolisten: true })}
                 variant="lime"
                 ariaLabel="Bolna shuru karo — start voice scan"
               >
@@ -161,7 +162,7 @@ export function Hero() {
 
           <Magnet>
             <PillButton
-              href="/demo"
+              href={routes.demo}
               variant="white"
               ariaLabel="Demo dekhein"
             >
@@ -187,7 +188,7 @@ export function Hero() {
 
       {/* Fixed bottom-right Wispr Flow pill */}
       <Link
-        href="/about"
+        href={routes.about}
         className="fixed bottom-4 right-4 z-40 rounded-full border-2 border-[#111015] bg-white px-3.5 py-1.5 font-body text-xs font-extrabold text-[#111015] shadow-[3px_3px_0_#111015] transition hover:-translate-y-0.5 hover:bg-[#BEFF00]"
       >
         Built with Wispr Flow 🎙️

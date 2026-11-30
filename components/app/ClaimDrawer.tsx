@@ -12,6 +12,7 @@ import {
   X,
 } from "lucide-react";
 import { CardSkeleton } from "@/components/Skeletons";
+import { routes } from "@/lib/routes";
 import { useHaqDaarStore } from "@/lib/store";
 import { ClaimGuide, MatchedBenefit } from "@/lib/types";
 
@@ -302,15 +303,25 @@ export function ClaimDrawer({
                 type="button"
                 onClick={() => {
                   upsertClaimStatus(benefit, "Started");
-                  addToast(`"${benefit.name}" added to My Claims`, "success");
+                  addToast(`"${benefit.name}" added to My Claims`, "success", {
+                    label: "My Claims dekho",
+                    href: routes.claims,
+                  });
                 }}
                 className="rounded-full border-2 border-[#111015] bg-[#BEFF00] py-2.5 text-xs font-extrabold shadow-[3px_3px_0_#111015]"
               >
                 Add to My Claims
               </button>
               <Link
-                href={`/benefit/${benefit.id}`}
-                onClick={onClose}
+                href={routes.benefit(benefit.id)}
+                onClick={() => {
+                  try {
+                    sessionStorage.setItem("haqdaar:benefitReferrer", "/app");
+                  } catch {
+                    // ignore
+                  }
+                  onClose();
+                }}
                 className="flex items-center justify-center rounded-full border-2 border-[#111015] bg-white py-2.5 text-xs font-extrabold"
               >
                 Full Workspace

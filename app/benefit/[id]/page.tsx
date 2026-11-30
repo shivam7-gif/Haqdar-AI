@@ -18,8 +18,10 @@ import {
   XCircle,
 } from "lucide-react";
 import benefitsData from "@/data/benefits.json";
+import { AppShell } from "@/components/app/AppShell";
 import { CardSkeleton } from "@/components/Skeletons";
 import { matchBenefits } from "@/lib/matcher";
+import { routes } from "@/lib/routes";
 import { getProfileCacheKey, useHaqDaarStore } from "@/lib/store";
 import { Benefit, ClaimGuide, EMPTY_PROFILE } from "@/lib/types";
 import { speakText } from "@/lib/voice/tts";
@@ -53,6 +55,16 @@ export default function BenefitDetailPage() {
   const [guide, setGuide] = useState<ClaimGuide | null>(null);
   const [loading, setLoading] = useState(false);
   const [copied, setCopied] = useState<string | null>(null);
+  const [fromRadar, setFromRadar] = useState(false);
+
+  useEffect(() => {
+    try {
+      const ref = sessionStorage.getItem("haqdaar:benefitReferrer");
+      setFromRadar(ref === "/app");
+    } catch {
+      setFromRadar(false);
+    }
+  }, [id]);
 
   const activeProfile = profile ?? EMPTY_PROFILE;
   const cacheKey = benefit ? getProfileCacheKey(benefit.id, profile) : "";
@@ -134,17 +146,19 @@ export default function BenefitDetailPage() {
 
   if (!benefit) {
     return (
-      <div className="mx-auto max-w-4xl px-4 py-16 text-center">
-        <h1 className="font-display text-4xl uppercase text-white">
-          Benefit not found
-        </h1>
-        <Link
-          href="/explore"
-          className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-brand-navy bg-brand-lime px-5 py-2.5 text-sm font-extrabold text-brand-navy"
-        >
-          Explore All Benefits
-        </Link>
-      </div>
+      <AppShell>
+        <div className="mx-auto max-w-4xl px-4 py-16 text-center">
+          <h1 className="font-display text-4xl uppercase text-[#111015]">
+            Benefit not found
+          </h1>
+          <Link
+            href={routes.explore()}
+            className="mt-4 inline-flex items-center gap-2 rounded-full border-2 border-[#111015] bg-[#BEFF00] px-5 py-2.5 text-sm font-extrabold text-[#111015]"
+          >
+            Explore All Benefits
+          </Link>
+        </div>
+      </AppShell>
     );
   }
 
@@ -163,38 +177,39 @@ export default function BenefitDetailPage() {
   };
 
   return (
-    <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
-      {/* Breadcrumb + Prev/Next */}
-      <div className="flex flex-wrap items-center justify-between gap-3">
-        <Link
-          href="/app"
-          className="inline-flex items-center gap-1.5 rounded-full border-2 border-brand-navy bg-white px-3.5 py-1.5 text-xs font-extrabold text-brand-navy shadow-[3px_3px_0_#1A1550]"
-        >
-          <ArrowLeft className="h-4 w-4" />
-          Back to Radar
-        </Link>
+    <AppShell>
+      <main className="mx-auto max-w-5xl space-y-6 px-4 py-6 sm:py-8">
+        {/* Breadcrumb + Prev/Next */}
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <Link
+            href={fromRadar ? routes.app() : routes.explore()}
+            className="inline-flex items-center gap-1.5 rounded-full border-2 border-[#111015] bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#111015] shadow-[3px_3px_0_#111015]"
+          >
+            <ArrowLeft className="h-4 w-4" />
+            {fromRadar ? "Radar" : "Explore"}
+          </Link>
 
-        <div className="flex items-center gap-2">
-          {prevBenefit && (
-            <Link
-              href={`/benefit/${prevBenefit.id}`}
-              className="inline-flex items-center gap-1 rounded-full border-2 border-brand-navy bg-white px-3.5 py-1.5 text-xs font-extrabold text-brand-navy hover:bg-brand-cyan"
-            >
-              <ArrowLeft className="h-3.5 w-3.5" />
-              Prev
-            </Link>
-          )}
-          {nextBenefit && (
-            <Link
-              href={`/benefit/${nextBenefit.id}`}
-              className="inline-flex items-center gap-1 rounded-full border-2 border-brand-navy bg-white px-3.5 py-1.5 text-xs font-extrabold text-brand-navy hover:bg-brand-cyan"
-            >
-              Next
-              <ArrowRight className="h-3.5 w-3.5" />
-            </Link>
-          )}
+          <div className="flex items-center gap-2">
+            {prevBenefit && (
+              <Link
+                href={routes.benefit(prevBenefit.id)}
+                className="inline-flex items-center gap-1 rounded-full border-2 border-[#111015] bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#111015] hover:bg-[#BEFF00]"
+              >
+                <ArrowLeft className="h-3.5 w-3.5" />
+                Prev
+              </Link>
+            )}
+            {nextBenefit && (
+              <Link
+                href={routes.benefit(nextBenefit.id)}
+                className="inline-flex items-center gap-1 rounded-full border-2 border-[#111015] bg-white px-3.5 py-1.5 text-xs font-extrabold text-[#111015] hover:bg-[#BEFF00]"
+              >
+                Next
+                <ArrowRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
+          </div>
         </div>
-      </div>
 
       {/* Header Card */}
       <section className="rounded-3xl border-[3px] border-brand-navy bg-white p-6 text-brand-navy shadow-[6px_6px_0_#1A1550]">
@@ -245,7 +260,8 @@ export default function BenefitDetailPage() {
                 existingClaim
                   ? `Already tracked (${existingClaim.status})`
                   : `"${benefit.name}" added to My Claims!`,
-                "success"
+                "success",
+                { label: "My Claims dekho", href: routes.claims }
               );
             }}
             className="inline-flex items-center gap-2 rounded-full border-2 border-brand-navy bg-brand-lime px-5 py-2 text-sm font-extrabold text-brand-navy shadow-[3px_3px_0_#1A1550] hover:-translate-y-0.5 transition"
@@ -476,6 +492,7 @@ export default function BenefitDetailPage() {
           )}
         </div>
       )}
-    </main>
+      </main>
+    </AppShell>
   );
 }

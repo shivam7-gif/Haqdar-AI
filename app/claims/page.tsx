@@ -3,8 +3,10 @@
 import Link from "next/link";
 import { ArrowRight, ExternalLink, Sparkles, Trash2 } from "lucide-react";
 import benefitsData from "@/data/benefits.json";
+import { AppShell } from "@/components/app/AppShell";
 import { Counter } from "@/components/Counter";
 import { PillButton } from "@/components/landing/PillButton";
+import { routes } from "@/lib/routes";
 import { ClaimStatus, useHaqDaarStore } from "@/lib/store";
 import { Benefit } from "@/lib/types";
 
@@ -50,28 +52,31 @@ export default function ClaimsTrackerPage() {
 
   if (claims.length === 0) {
     return (
-      <main className="mx-auto max-w-4xl px-4 py-16 text-center">
-        <div className="rounded-3xl border-[3px] border-brand-navy bg-white p-10 text-brand-navy shadow-[6px_6px_0_#1A1550]">
-          <Sparkles className="mx-auto h-10 w-10 text-brand-indigo" />
-          <h1 className="mt-4 font-display text-3xl sm:text-4xl uppercase text-brand-navy">
-            Abhi Koi Claim Track Nahi Ho Raha
-          </h1>
-          <p className="mt-2 text-sm font-medium text-brand-navy/80">
-            Voice scan karke apne matched benefits dekhein aur &ldquo;Start
-            claim&rdquo; dabakar yahan track karein.
-          </p>
-          <div className="mt-6 flex justify-center">
-            <PillButton href="/app" variant="lime">
-              Go to Voice Radar
-            </PillButton>
+      <AppShell>
+        <main className="mx-auto max-w-4xl px-4 py-16 text-center">
+          <div className="rounded-3xl border-[3px] border-brand-navy bg-white p-10 text-brand-navy shadow-[6px_6px_0_#1A1550]">
+            <Sparkles className="mx-auto h-10 w-10 text-brand-indigo" />
+            <h1 className="mt-4 font-display text-3xl sm:text-4xl uppercase text-brand-navy">
+              Abhi Koi Claim Track Nahi Ho Raha
+            </h1>
+            <p className="mt-2 text-sm font-medium text-brand-navy/80">
+              Voice scan karke apne matched benefits dekhein aur &ldquo;Start
+              claim&rdquo; dabakar yahan track karein.
+            </p>
+            <div className="mt-6 flex justify-center">
+              <PillButton href={routes.app()} variant="lime">
+                Go to Voice Radar
+              </PillButton>
+            </div>
           </div>
-        </div>
-      </main>
+        </main>
+      </AppShell>
     );
   }
 
   return (
-    <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:py-8">
+    <AppShell>
+      <main className="mx-auto max-w-6xl space-y-6 px-4 py-6 sm:py-8">
       {/* Top Summary */}
       <section className="grid gap-5 md:grid-cols-3">
         <div className="md:col-span-2 flex flex-col justify-between gap-4 rounded-3xl border-[3px] border-brand-navy bg-brand-lime p-6 text-brand-navy shadow-[6px_6px_0_#1A1550] sm:flex-row sm:items-center">
@@ -132,7 +137,7 @@ export default function ClaimsTrackerPage() {
                 abhi tak start nahi kiya.
               </p>
               <Link
-                href={`/benefit/${nextBestBenefit.id}`}
+                href={routes.benefit(nextBestBenefit.id)}
                 className="mt-3 inline-flex items-center gap-1 rounded-full border-2 border-brand-navy bg-white px-3 py-1 text-xs font-extrabold text-brand-navy"
               >
                 Start this claim
@@ -187,7 +192,7 @@ export default function ClaimsTrackerPage() {
                       >
                         <div className="flex items-start justify-between gap-2">
                           <Link
-                            href={`/benefit/${claim.benefitId}`}
+                            href={routes.benefit(claim.benefitId)}
                             className="text-sm font-extrabold text-brand-navy hover:text-brand-indigo"
                           >
                             {claim.name}
@@ -249,7 +254,7 @@ export default function ClaimsTrackerPage() {
                           </select>
 
                           <Link
-                            href={`/benefit/${claim.benefitId}`}
+                            href={routes.benefit(claim.benefitId)}
                             className="inline-flex items-center gap-1 text-[11px] font-extrabold text-brand-indigo hover:underline"
                           >
                             Open
@@ -265,6 +270,7 @@ export default function ClaimsTrackerPage() {
           );
         })}
       </section>
-    </main>
+      </main>
+    </AppShell>
   );
 }

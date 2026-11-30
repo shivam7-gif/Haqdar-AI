@@ -7,6 +7,7 @@ import { UserCheck } from "lucide-react";
 import { PillButton } from "@/components/landing/PillButton";
 import { DecryptedText } from "@/components/reactbits/DecryptedText";
 import { TiltedCard } from "@/components/reactbits/TiltedCard";
+import { routes } from "@/lib/routes";
 
 const PERSONAS = [
   {
@@ -122,7 +123,7 @@ export function PersonaCards() {
 
                 <div className="mt-6">
                   <PillButton
-                    href={`/app?persona=${p.key}`}
+                    href={routes.app({ persona: p.key as "shopkeeper" | "employee" })}
                     variant="lime"
                     ariaLabel={`Try ${p.title}`}
                   >
@@ -139,7 +140,7 @@ export function PersonaCards() {
           {WHO_ELSE.map((w) => (
             <Link
               key={w.label}
-              href={`/explore?tag=${w.tag}`}
+              href={routes.explore({ tag: w.tag })}
               className="flex items-center gap-3 rounded-2xl border-[3px] border-[#111015] bg-white p-3 shadow-[4px_4px_0_#111015] transition hover:-translate-y-0.5 hover:bg-[#BEFF00]"
             >
               <SafeThumb

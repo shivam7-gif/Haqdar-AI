@@ -3,7 +3,9 @@
 import { useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Shield, Sparkles, Trash2, Volume2 } from "lucide-react";
+import { AppShell } from "@/components/app/AppShell";
 import { PillButton } from "@/components/landing/PillButton";
+import { routes } from "@/lib/routes";
 import { useHaqDaarStore } from "@/lib/store";
 import { EMPTY_PROFILE, Profile } from "@/lib/types";
 
@@ -62,7 +64,8 @@ export default function ProfilePage() {
   const ttsProvider = process.env.NEXT_PUBLIC_TTS_PROVIDER || "browser";
 
   return (
-    <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:py-8">
+    <AppShell>
+      <main className="mx-auto max-w-4xl space-y-6 px-4 py-6 sm:py-8">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h1 className="font-display text-4xl sm:text-5xl uppercase tracking-tight text-brand-offwhite">
@@ -73,7 +76,7 @@ export default function ProfilePage() {
           </p>
         </div>
 
-        <PillButton href="/app?autolisten=1" variant="lime">
+        <PillButton href={routes.app({ autolisten: true })} variant="lime">
           Re-scan with voice
         </PillButton>
       </div>
@@ -375,6 +378,7 @@ export default function ProfilePage() {
           Delete all my data
         </button>
       </section>
-    </main>
+      </main>
+    </AppShell>
   );
 }
