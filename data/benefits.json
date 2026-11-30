@@ -1,0 +1,521 @@
+[
+  {
+    "id": "pm-vishwakarma",
+    "category": "govt",
+    "name": "PM Vishwakarma Yojana",
+    "short_desc": "₹15,000 toolkit e-voucher + collateral-free loan at 5% interest for artisans & repair trades.",
+    "est_value_inr": 15000,
+    "value_note": "₹15,000 toolkit grant + up to ₹3 lakh concessional loan (indicative)",
+    "rules": [
+      {
+        "field": "employer_type",
+        "op": "eq",
+        "value": "self_employed"
+      },
+      {
+        "field": "occupation",
+        "op": "contains",
+        "value": [
+          "repair",
+          "mobile",
+          "tailor",
+          "carpenter",
+          "artisan",
+          "mechanic",
+          "barber",
+          "mason",
+          "goldsmith",
+          "blacksmith",
+          "shop",
+          "technician",
+          "mistri"
+        ]
+      }
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Bank Passbook / Account Details",
+      "Ration Card or Address Proof",
+      "Skill / Trade Verification at CSC"
+    ],
+    "claim_steps_hint": [
+      "Visit nearest CSC (Common Service Centre) with Aadhaar & bank details.",
+      "Complete biometric e-KYC and register under your trade category.",
+      "Complete 5-day basic training to unlock ₹15,000 toolkit e-voucher."
+    ],
+    "source_url": "https://pmvishwakarma.gov.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "pm-surya-ghar",
+    "category": "govt",
+    "name": "PM Surya Ghar: Muft Bijli Yojana",
+    "short_desc": "Central subsidy up to ₹78,000 for installing rooftop solar panels on your own house.",
+    "est_value_inr": 78000,
+    "value_note": "₹30,000/kW up to 2kW + ₹18,000 for 3rd kW (max ₹78,000)",
+    "rules": [
+      {
+        "field": "owns_home",
+        "op": "eq",
+        "value": true
+      }
+    ],
+    "documents": [
+      "Latest Electricity Bill",
+      "Property Ownership / House Tax Receipt",
+      "Aadhaar Card",
+      "Cancelled Cheque / Bank Passbook"
+    ],
+    "claim_steps_hint": [
+      "Register on pmsuryaghar.gov.in with your state DISCOM and consumer number.",
+      "Choose a registered solar vendor for rooftop installation.",
+      "Submit net-meter inspection report to receive subsidy directly in bank."
+    ],
+    "source_url": "https://pmsuryaghar.gov.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "ayushman-bharat-pmjay",
+    "category": "govt",
+    "name": "Ayushman Bharat (PM-JAY)",
+    "short_desc": "Up to ₹5,00,000/year cashless hospitalisation cover for eligible low-income families.",
+    "est_value_inr": 500000,
+    "value_note": "Annual family health cover (subject to SECC/state eligibility list)",
+    "rules": [
+      {
+        "field": "approx_monthly_income",
+        "op": "lte",
+        "value": 25000
+      }
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Ration Card / Family ID",
+      "Mobile Number linked to Aadhaar"
+    ],
+    "claim_steps_hint": [
+      "Check your name on beneficiary.nha.gov.in using mobile number or Ration Card.",
+      "Complete Aadhaar e-KYC via Ayushman App or nearest CSC.",
+      "Download Ayushman Card for cashless treatment at empanelled hospitals."
+    ],
+    "source_url": "https://pmjay.gov.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cover"
+  },
+  {
+    "id": "nsp-school-scholarship",
+    "category": "govt",
+    "name": "NSP / State School Scholarship",
+    "short_desc": "Annual pre-matric / post-matric scholarship for school-going children.",
+    "est_value_inr": 12000,
+    "value_note": "Indicative annual scholarship (varies by state, category & class)",
+    "rules": [
+      {
+        "field": "kids",
+        "op": "exists",
+        "value": true
+      },
+      {
+        "field": "approx_monthly_income",
+        "op": "lte",
+        "value": 35000
+      }
+    ],
+    "documents": [
+      "Student School Bonafide Certificate",
+      "Previous Year Marksheet",
+      "Parent Income Certificate",
+      "Student / Parent Bank Account & Aadhaar"
+    ],
+    "claim_steps_hint": [
+      "Generate OTR (One Time Registration) on scholarships.gov.in or state portal.",
+      "Upload bonafide certificate, marksheet, and income proof.",
+      "Get school nodal officer verification before deadline."
+    ],
+    "source_url": "https://scholarships.gov.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "pm-jjby-pmsby",
+    "category": "govt",
+    "name": "PM Jeevan Jyoti & Suraksha Bima",
+    "short_desc": "₹2L life cover (₹436/yr) + ₹2L accidental cover (₹20/yr) via any savings bank account.",
+    "est_value_inr": 200000,
+    "value_note": "Combined ₹4L cover (₹2L life + ₹2L accidental) at govt-subsidized premium",
+    "rules": [
+      {
+        "field": "bank",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Active Savings Bank Account",
+      "Nominee Details"
+    ],
+    "claim_steps_hint": [
+      "Log in to your bank's netbanking/mobile app or visit your home branch.",
+      "Enroll in PMJJBY (₹436/yr) and PMSBY (₹20/yr) under Social Security Schemes.",
+      "Confirm auto-debit consent and save your policy certificate."
+    ],
+    "source_url": "https://jansuraksha.gov.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cover"
+  },
+  {
+    "id": "atal-pension-yojana",
+    "category": "govt",
+    "name": "Atal Pension Yojana (APY)",
+    "short_desc": "Guaranteed ₹1,000–₹5,000/month govt-backed pension after age 60 (for ages 18–40).",
+    "est_value_inr": 60000,
+    "value_note": "Up to ₹60,000/yr guaranteed pension after 60 (non-income-taxpayers)",
+    "rules": [
+      {
+        "field": "employer_type",
+        "op": "in",
+        "value": [
+          "self_employed",
+          "private",
+          "unemployed"
+        ]
+      },
+      {
+        "field": "age",
+        "op": "lte",
+        "value": 40
+      }
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Savings Bank Account",
+      "Nominee Details"
+    ],
+    "claim_steps_hint": [
+      "Open APY enrollment in your bank app or branch (must be 18–40 yrs, non-taxpayer).",
+      "Select desired monthly pension slab (₹1,000 to ₹5,000).",
+      "Set up monthly auto-debit and note your PRAN number."
+    ],
+    "source_url": "https://npscra.nsdl.co.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "sukanya-samriddhi-yojana",
+    "category": "govt",
+    "name": "Sukanya Samriddhi Yojana (SSY)",
+    "short_desc": "8.2% tax-free govt savings account for a girl child (account must open before age 10).",
+    "est_value_inr": 50000,
+    "value_note": "Indicative annual interest + 80C tax benefit (verify girl child age <= 10)",
+    "rules": [
+      {
+        "field": "kids",
+        "op": "exists",
+        "value": true
+      },
+      {
+        "field": "kids_max_age",
+        "op": "lte",
+        "value": 10
+      }
+    ],
+    "documents": [
+      "Daughter's Birth Certificate",
+      "Parent Aadhaar & PAN Card",
+      "Passport-size Photographs"
+    ],
+    "claim_steps_hint": [
+      "Visit nearest Post Office or authorized bank (SBI, HDFC, ICICI, etc.).",
+      "Submit SSY Form-1 with daughter's birth certificate (if age <= 10).",
+      "Deposit minimum ₹250 to activate high-interest tax-free account."
+    ],
+    "source_url": "https://www.nsiindia.gov.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "pm-svanidhi",
+    "category": "govt",
+    "name": "PM SVANidhi Micro-Credit",
+    "short_desc": "Collateral-free working capital loan (₹10k–₹50k) with 7% interest subsidy for micro-vendors.",
+    "est_value_inr": 10000,
+    "value_note": "1st tranche ₹10,000 (up to ₹50,000 on timely repayment) + 7% interest subsidy",
+    "rules": [
+      {
+        "field": "employer_type",
+        "op": "eq",
+        "value": "self_employed"
+      }
+    ],
+    "documents": [
+      "Aadhaar Card",
+      "Vending Certificate / ULB Letter of Recommendation",
+      "Bank Account Passbook"
+    ],
+    "claim_steps_hint": [
+      "Apply on pmsvanidhi.mohua.gov.in or via nearest CSC.",
+      "Get Letter of Recommendation (LoR) from local Nagar Nigam / ULB if no vendor ID.",
+      "Select lending bank and receive direct working capital disbursal."
+    ],
+    "source_url": "https://pmsvanidhi.mohua.gov.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "epfo-edli",
+    "category": "private",
+    "name": "EPFO EDLI Free Life Insurance",
+    "short_desc": "Automatic free life insurance cover up to ₹7,00,000 for all active EPF (PF) members.",
+    "est_value_inr": 700000,
+    "value_note": "Up to ₹7L lump-sum benefit paid via EPFO; zero employee premium",
+    "rules": [
+      {
+        "field": "has_pf",
+        "op": "eq",
+        "value": true
+      }
+    ],
+    "documents": [
+      "Active UAN (Universal Account Number)",
+      "Aadhaar-linked Bank Account",
+      "e-Nomination updated on EPFO Member Portal"
+    ],
+    "claim_steps_hint": [
+      "Log in to unifiedportal-mem.epfindia.gov.in with your UAN.",
+      "Check 'Manage -> e-Nomination' to ensure your spouse/family is nominated.",
+      "Keep UAN active and Aadhaar/PAN seeded so claim is instant if ever needed."
+    ],
+    "source_url": "https://www.epfindia.gov.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cover"
+  },
+  {
+    "id": "esic-medical",
+    "category": "private",
+    "name": "ESIC Medical & Family Benefits",
+    "short_desc": "Cashless medical care for self & family plus sickness/maternity cash benefits.",
+    "est_value_inr": 100000,
+    "value_note": "Indicative annual family healthcare value (for ESIC-covered employees)",
+    "rules": [
+      {
+        "field": "has_esic",
+        "op": "eq",
+        "value": true
+      }
+    ],
+    "documents": [
+      "ESIC Pehchan Card / IP Number",
+      "Aadhaar Card of Self & Dependents",
+      "Employer ESIC Registration Details"
+    ],
+    "claim_steps_hint": [
+      "Ask HR for your 17-digit ESIC Insurance Number (IP Number).",
+      "Link family dependents on the ESIC portal / UMANG app.",
+      "Visit nearest ESIC dispensary or tie-up hospital for cashless care."
+    ],
+    "source_url": "https://www.esic.gov.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cover"
+  },
+  {
+    "id": "bank-card-perks",
+    "category": "private",
+    "name": "Salary Bank & Card Free Perks",
+    "short_desc": "Complimentary accidental insurance (₹2L–₹10L) & free airport lounge access on salary debit/credit cards.",
+    "est_value_inr": 15000,
+    "value_note": "Indicative annual value of lounge visits, card insurance & zero-balance perks",
+    "rules": [
+      {
+        "field": "bank",
+        "op": "exists",
+        "value": true
+      }
+    ],
+    "documents": [
+      "Active Salary / Savings Bank Debit or Credit Card",
+      "Bank Mobile App / NetBanking",
+      "Card Usage History (last 30–90 days for insurance activation)"
+    ],
+    "claim_steps_hint": [
+      "Open your bank app (e.g. HDFC NetBanking / PayZapp) and check your card tier benefits.",
+      "Activate complimentary domestic airport lounge & zero-liability card cover.",
+      "Ensure at least 1 card swipe every 30–90 days to keep free accidental cover active."
+    ],
+    "source_url": "TODO_VERIFY",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cover"
+  },
+  {
+    "id": "employer-wellness",
+    "category": "private",
+    "name": "Corporate Wellness & Health Checkup",
+    "short_desc": "Annual employer reimbursement for gym, fitness, spectacles, or preventive health checkups.",
+    "est_value_inr": 15000,
+    "value_note": "Typical ₹10,000–₹25,000/yr corporate wellness & OPD allowance",
+    "rules": [
+      {
+        "field": "employer_type",
+        "op": "eq",
+        "value": "private"
+      }
+    ],
+    "documents": [
+      "GST Invoice / Bill for Health Checkup, Gym, or Pharmacy",
+      "Employee ID",
+      "HRMS / Reimbursement Portal Login"
+    ],
+    "claim_steps_hint": [
+      "Check your company HRMS / flexible benefit plan for Wellness or OPD budget.",
+      "Book annual preventive health checkup via corporate partner or submit GST bill.",
+      "Upload invoice before financial year-end cutoff (usually March)."
+    ],
+    "source_url": "TODO_VERIFY",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "employer-lnd",
+    "category": "private",
+    "name": "Employer L&D / Course Reimbursement",
+    "short_desc": "Company-sponsored budget for certifications, online courses, books, and upskilling.",
+    "est_value_inr": 25000,
+    "value_note": "Typical ₹15,000–₹50,000/yr corporate learning & certification budget",
+    "rules": [
+      {
+        "field": "employer_type",
+        "op": "eq",
+        "value": "private"
+      }
+    ],
+    "documents": [
+      "Course / Certification Fee Receipt",
+      "Completion Certificate (if post-reimbursement)",
+      "Manager Approval Email"
+    ],
+    "claim_steps_hint": [
+      "Check your HR policy handbook for Learning & Development (L&D) allowance.",
+      "Send a 2-line approval request to your manager + HR for your target course.",
+      "Submit receipt and completion certificate on the expense portal."
+    ],
+    "source_url": "TODO_VERIFY",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "marriage-newborn-benefit",
+    "category": "private",
+    "name": "Marriage / Family Milestone HR Benefit",
+    "short_desc": "Corporate marriage cash gift/voucher, paid special leave, & family mediclaim addition.",
+    "est_value_inr": 15000,
+    "value_note": "Typical ₹5,000–₹25,000 milestone gift + paid marriage leave (varies by company)",
+    "rules": [
+      {
+        "field": "employer_type",
+        "op": "eq",
+        "value": "private"
+      },
+      {
+        "field": "marital_status",
+        "op": "eq",
+        "value": "married"
+      }
+    ],
+    "documents": [
+      "Marriage Certificate or Wedding Card",
+      "Spouse Aadhaar / ID Proof (for mediclaim addition)"
+    ],
+    "claim_steps_hint": [
+      "Email HR within 30 days of marriage to claim marriage gift/voucher & special leave.",
+      "Submit spouse details to add them to your corporate group health insurance.",
+      "Update PF/Gratuity nominee details with HR."
+    ],
+    "source_url": "TODO_VERIFY",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "nps-80ccd2",
+    "category": "private",
+    "name": "Corporate NPS Tax Saver (80CCD(2))",
+    "short_desc": "Employer NPS contribution up to 10–14% of basic salary is tax-free even in the New Tax Regime.",
+    "est_value_inr": 30000,
+    "value_note": "Indicative annual income tax savings via Sec 80CCD(2) restructuring",
+    "rules": [
+      {
+        "field": "employer_type",
+        "op": "eq",
+        "value": "private"
+      },
+      {
+        "field": "has_pf",
+        "op": "eq",
+        "value": true
+      }
+    ],
+    "documents": [
+      "PRAN (Permanent Retirement Account Number)",
+      "PAN & Aadhaar Card",
+      "Salary Flexi-Declaration Form on HRMS"
+    ],
+    "claim_steps_hint": [
+      "Check if your employer offers Corporate NPS under Flexi-Pay / CTC restructuring.",
+      "Open an NPS Tier-1 account (or link existing PRAN) with your corporate.",
+      "Opt in during payroll declaration window to save tax under Sec 80CCD(2)."
+    ],
+    "source_url": "https://www.npscra.nsdl.co.in",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cash"
+  },
+  {
+    "id": "group-health-topup",
+    "category": "private",
+    "name": "Group Health Insurance Top-Up",
+    "short_desc": "Low-cost ₹5L–₹15L corporate super top-up & spouse/parent cover without waiting periods.",
+    "est_value_inr": 20000,
+    "value_note": "Indicative annual premium savings vs retail health insurance top-up",
+    "rules": [
+      {
+        "field": "employer_type",
+        "op": "eq",
+        "value": "private"
+      },
+      {
+        "field": "has_pf",
+        "op": "eq",
+        "value": true
+      }
+    ],
+    "documents": [
+      "Employee ID",
+      "Dependent IDs (Spouse / Parents / Kids)",
+      "Marriage / Birth Certificate (for mid-year life event window)"
+    ],
+    "claim_steps_hint": [
+      "Open your company's group insurance portal (e.g. Plum, Loop, MediBuddy, Onsurity).",
+      "Add newly married spouse / parents during the 30-day life-event window.",
+      "Opt for voluntary super top-up at corporate group rates."
+    ],
+    "source_url": "TODO_VERIFY",
+    "last_verified": null,
+    "verify_flag": true,
+    "type": "cover"
+  }
+]
