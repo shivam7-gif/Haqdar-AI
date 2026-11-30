@@ -12,6 +12,9 @@ const geistSans = localFont({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL || "https://haqdar-ai-ib0y.onrender.com"
+  ),
   title: {
     default: "HaqDaar: Aapka haq, aapki awaaz se",
     template: "%s | HaqDaar",

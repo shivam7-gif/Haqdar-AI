@@ -14,7 +14,7 @@ export function LandingFooter() {
         </div>
 
         <p className="text-center text-xs font-semibold text-[#FFF6E5]/80">
-          Indicative eligibility hai. Official portal pe confirm karein.
+          Indicative eligibility hai. Official portal pe confirm karein • 16 schemes indexed.
         </p>
 
         <Link
