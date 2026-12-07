@@ -1,5 +1,4 @@
-# HaqDaar — *Aapka haq, aapki awaaz se.*
-
+# HaqDaar 
 HaqDaar is a voice-first **unclaimed money & perks radar** for Indian users. Speak for 20 seconds in Hinglish, Hindi, or English; HaqDaar extracts a structured profile, asks at most one follow-up question, runs a deterministic rule engine over government schemes and corporate/bank perks, and generates a 3-step claim kit with a WhatsApp checklist and HR email draft.
 
 ![HaqDaar Landing Page](docs/landing.png)
