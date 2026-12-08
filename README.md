@@ -5,9 +5,6 @@ HaqDaar is a voice-first **unclaimed money & perks radar** for Indian users. Spe
 ![HaqDaar Voice Radar](docs/app.png)
 
 ## Quick Start (One Command)
-
-```bash
-docker compose up --build
 ```
 
 Open **[http://localhost:3000](http://localhost:3000)** — works out of the box with **zero API keys** and **no `.env` file** (automatically runs in demo mode when `GROQ_API_KEY` is not set).
